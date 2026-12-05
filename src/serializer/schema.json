@@ -143,6 +143,9 @@
         "maxForce": { "type": "number" },
         "maxTorque": { "type": "number" },
 
+        "linearImpulse": { "$ref": "#Vec2" },
+        "angularImpulse": { "type": "number" },
+
         "groundAnchorA": { "$ref": "#Vec2" },
         "groundAnchorB": { "$ref": "#Vec2" },
         "lengthA": { "type": "number" },

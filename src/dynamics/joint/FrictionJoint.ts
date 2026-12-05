@@ -148,6 +148,11 @@ export class FrictionJoint extends Joint {
 
       localAnchorA: this.m_localAnchorA,
       localAnchorB: this.m_localAnchorB,
+
+      // Solver state, so that a deserialized joint keeps decelerating the
+      // bodies exactly like the joint it was serialized from.
+      linearImpulse: this.m_linearImpulse,
+      angularImpulse: this.m_angularImpulse,
     };
   }
 
@@ -157,6 +162,12 @@ export class FrictionJoint extends Joint {
     data.bodyA = restore(Body, data.bodyA, world);
     data.bodyB = restore(Body, data.bodyB, world);
     const joint = new FrictionJoint(data);
+    if (data.linearImpulse) {
+      joint.m_linearImpulse.setVec2(data.linearImpulse);
+    }
+    if (Number.isFinite(data.angularImpulse)) {
+      joint.m_angularImpulse = data.angularImpulse;
+    }
     return joint;
   }
 

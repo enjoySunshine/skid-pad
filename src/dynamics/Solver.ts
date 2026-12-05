@@ -44,7 +44,10 @@ export class TimeStep {
     }
     this.dt = dt;
     this.inv_dt = dt == 0 ? 0 : 1 / dt;
-    this.dtRatio = dt * this.inv_dt0;
+    // There is no previous time step to scale accumulated impulses by, so leave
+    // them untouched. This matters for impulses restored from a serialized
+    // world, which would otherwise be zeroed out on the first step.
+    this.dtRatio = this.inv_dt0 == 0 ? 1 : dt * this.inv_dt0;
   }
 }
 
